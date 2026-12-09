@@ -5,12 +5,12 @@ import { useSession, signOut } from 'next-auth/react';
 import { useRouter } from 'next/navigation';
 import Sidebar from '@/components/Sidebar';
 import Topbar from '@/components/Topbar';
-import PatientMode from '@/components/modes/PatientMode';
-import DoctorMode from '@/components/modes/DoctorMode';
+import PatientClinic from '@/components/p1/PatientClinic';
+import DoctorConsole from '@/components/p1/DoctorConsole';
 import AdminMode from '@/components/modes/AdminMode';
-import NurseMode from '@/components/modes/NurseMode';
+import FrontDesk from '@/components/p1/FrontDesk';
 import PharmacyMode from '@/components/modes/PharmacyMode';
-import CashierMode from '@/components/modes/CashierMode';
+import Billing from '@/components/p1/Billing';
 import { PageTransition } from '@/components/ui/MotionKit';
 import { ErrorBoundary } from '@/components/ui/ErrorBoundary';
 import Toast from '@/components/ui/Toast';
@@ -33,12 +33,12 @@ const ROLE_MODE_MAP = {
 };
 
 const modeComponents = {
-  patient:    <PatientMode />,
-  doctor:     <DoctorMode />,
+  patient:    <PatientClinic session={null} />,
+  doctor:     <DoctorConsole />,
   admin:      <AdminMode />,
-  nurse:      <NurseMode />,
+  nurse:      <FrontDesk />,
   pharmacist: <PharmacyMode />,
-  cashier:    <CashierMode />,
+  cashier:    <Billing />,
 };
 
 export default function DashboardContainer() {
@@ -227,7 +227,7 @@ export default function DashboardContainer() {
         <div className="content-area">
           <PageTransition mode={activeMode}>
             <ErrorBoundary onReset={() => window.location.reload()}>
-              {modeComponents[activeMode]}
+              {activeMode === 'patient' ? <PatientClinic session={session} /> : modeComponents[activeMode]}
             </ErrorBoundary>
           </PageTransition>
         </div>

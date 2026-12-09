@@ -157,7 +157,7 @@ export async function POST(request) {
 
       // Trigger Pusher
       try {
-        await pusherServer.trigger('hospital-queue', 'queue-updated', {
+        await pusherServer.trigger('private-hospital-queue', 'queue-updated', {
           type: 'TRANSPORTER_ASSIGNED',
           bedId
         });
@@ -209,7 +209,7 @@ export async function POST(request) {
 
       // Trigger Pusher
       try {
-        await pusherServer.trigger('hospital-queue', 'queue-updated', {
+        await pusherServer.trigger('private-hospital-queue', 'queue-updated', {
           type: 'PATIENT_DISCHARGED',
           bedId,
           patientId: dischargedPatientId
@@ -246,7 +246,7 @@ export async function POST(request) {
 
       // Trigger Pusher
       try {
-        await pusherServer.trigger('hospital-queue', 'queue-updated', {
+        await pusherServer.trigger('private-hospital-queue', 'queue-updated', {
           type: 'CLEANER_ASSIGNED',
           bedId,
           cleanerName
@@ -290,7 +290,7 @@ export async function POST(request) {
 
       // Trigger Pusher
       try {
-        await pusherServer.trigger('hospital-queue', 'queue-updated', {
+        await pusherServer.trigger('private-hospital-queue', 'queue-updated', {
           type: 'CLEANING_COMPLETED',
           bedId,
           turnaroundMins

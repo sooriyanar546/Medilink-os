@@ -151,7 +151,7 @@ export const POST = withHipaaAudit(
 
       // ── Broadcast to Mission Control dashboard ─────────────────────────────
       try {
-        await pusherServer.trigger('hospital-queue', 'queue-updated', {
+        await pusherServer.trigger('private-hospital-queue', 'queue-updated', {
           type:        'CLAIM_AUDITED',
           claimId:     data.id,
           riskLevel:   auditResult.riskLevel,

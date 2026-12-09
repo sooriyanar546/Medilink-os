@@ -3,6 +3,7 @@ import prisma from '@/lib/prisma';
 import { withRoleGuard, withAuth } from '@/lib/withRoleGuard';
 import { withRLSContext } from '@/lib/rlsContext';
 import { logAudit } from '@/lib/audit';
+import { resolveActingPatientId, actingSession, authorizeClinicalRead } from '@/lib/access';
 import { checkRateLimit, rateLimitExceededResponse } from '@/lib/rateLimit';
 import { validatePhysiologicBounds } from '@/lib/middleware/preventativeCare';
 import { awardLongevityPoints } from '@/lib/services/VitalGamificationService';
@@ -33,21 +34,24 @@ export const GET = withAuth(async (request, session) => {
     const to   = searchParams.get('to');
 
     // Always resolve patientId from session for Patients to prevent IDOR
+    // Patients: own profile or a linked dependent (?patientId=). Doctors: care relationship / consent / break-glass.
     let patientId;
+    let rlsSession = session;
     if (userRole === 'PATIENT') {
-      patientId = session.user.patientId;
-      if (!patientId) {
-        return NextResponse.json({ error: 'No patient profile linked to this account.' }, { status: 400 });
-      }
+      const r = await resolveActingPatientId(session, searchParams.get('patientId'));
+      if (r.error) return NextResponse.json({ error: r.error }, { status: r.status });
+      patientId = r.patientId;
+      rlsSession = actingSession(session, patientId);
     } else {
-      // Doctors must supply a patientId — validated by RLS against consent
       patientId = searchParams.get('patientId');
       if (!patientId) {
         return NextResponse.json({ error: 'patientId query parameter is required.' }, { status: 400 });
       }
+      const a = await authorizeClinicalRead(session, patientId, request);
+      if (!a.ok) return NextResponse.json({ error: a.error, breakGlassAvailable: a.breakGlassAvailable }, { status: a.status });
     }
 
-    const vitals = await withRLSContext(session, (tx) =>
+    const vitals = await withRLSContext(rlsSession, (tx) =>
       tx.vitalLog.findMany({
         where: {
           patientId,
@@ -106,12 +110,13 @@ export const POST = withRoleGuard(['PATIENT', 'NURSE'], async (request, session)
     const body = await request.json();
 
     let patientId;
+    let rlsSession = session;
     if (userRole === 'PATIENT') {
-      // Patients can only log their own vitals — ignore any body.patientId
-      patientId = session.user.patientId;
-      if (!patientId) {
-        return NextResponse.json({ error: 'No patient profile linked to this account.' }, { status: 400 });
-      }
+      // Own profile, or a dependent they are guardian of (body.patientId); never anyone else.
+      const r = await resolveActingPatientId(session, body.patientId);
+      if (r.error) return NextResponse.json({ error: r.error }, { status: r.status });
+      patientId = r.patientId;
+      rlsSession = actingSession(session, patientId);
     } else {
       // Nurse specifies the patientId for the patient being assessed
       patientId = body.patientId;
@@ -156,7 +161,7 @@ export const POST = withRoleGuard(['PATIENT', 'NURSE'], async (request, session)
       : null;
 
     // ── 2. Create VitalLog record (primary write) ──────────────────────────────
-    const vitalLog = await withRLSContext(session, (tx) =>
+    const vitalLog = await withRLSContext(rlsSession, (tx) =>
       tx.vitalLog.create({
         data: {
           patientId,
@@ -292,10 +297,10 @@ export const DELETE = withRoleGuard(['PATIENT'], async (request, session) => {
     }
 
     // Verify the record belongs to this patient before deleting
-    const existing = await prisma.vitalLog.findUnique({
+    const existing = await withRLSContext(session, (tx) => tx.vitalLog.findUnique({
       where: { id },
       select: { patientId: true },
-    });
+    }));
 
     if (!existing) {
       return NextResponse.json({ error: 'Vital log not found' }, { status: 404 });

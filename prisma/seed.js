@@ -1,3 +1,7 @@
+if (process.env.NODE_ENV === 'production' || process.env.ALLOW_DEMO_SEED !== 'yes') {
+  console.error('seed.js creates DEMO accounts with well-known passwords. Refusing to run.\nFor a real clinic use: npm run seed:pilot. (Set ALLOW_DEMO_SEED=yes only on a throwaway dev database.)');
+  process.exit(1);
+}
 const { Pool } = require('pg');
 const { PrismaClient } = require('@prisma/client');
 const { PrismaPg } = require('@prisma/adapter-pg');

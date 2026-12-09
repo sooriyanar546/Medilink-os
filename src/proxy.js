@@ -5,7 +5,7 @@ const { auth } = NextAuth(authConfig);
 
 // Public routes that never require authentication
 const PUBLIC_ROUTES = ['/login'];
-const PUBLIC_API_PREFIXES = ['/api/auth', '/api/health', '/api/kiosk'];
+const PUBLIC_API_PREFIXES = ['/api/auth', '/api/health'];
 
 export default auth((req) => {
   const { nextUrl, auth: session } = req;

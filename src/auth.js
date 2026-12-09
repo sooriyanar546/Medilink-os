@@ -25,17 +25,33 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
         }
 
         const user = await prisma.user.findUnique({
-          where: { email: credentials.email }
+          where: { email: String(credentials.email).trim() }
         });
 
         if (!user || !user.password) {
           return null;
         }
 
+        // Brute-force protection: 5 wrong passwords lock the account for 15 minutes.
+        if (user.lockedUntil && user.lockedUntil > new Date()) {
+          return null;
+        }
+
         const isPasswordValid = await bcrypt.compare(credentials.password, user.password);
 
         if (!isPasswordValid) {
+          const fails = (user.failedLoginCount || 0) + 1;
+          await prisma.user.update({
+            where: { id: user.id },
+            data: fails >= 5
+              ? { failedLoginCount: 0, lockedUntil: new Date(Date.now() + 15 * 60 * 1000) }
+              : { failedLoginCount: fails },
+          }).catch(() => {});
           return null;
+        }
+
+        if (user.failedLoginCount || user.lockedUntil) {
+          await prisma.user.update({ where: { id: user.id }, data: { failedLoginCount: 0, lockedUntil: null } }).catch(() => {});
         }
 
         // Return the user object that gets encoded into the JWT

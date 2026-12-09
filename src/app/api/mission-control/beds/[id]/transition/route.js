@@ -191,7 +191,7 @@ export const POST = withHipaaAudit(
 
       // ── Post-transaction: Pusher broadcast + cache invalidation ────────────
       try {
-        await pusherServer.trigger('hospital-queue', 'queue-updated', {
+        await pusherServer.trigger('private-hospital-queue', 'queue-updated', {
           type: 'BED_TRANSITION',
           action,
           bedId,

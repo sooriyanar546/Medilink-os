@@ -19,6 +19,8 @@ export const GET = withRoleGuard(['ADMIN', 'NURSE', 'DOCTOR'], async (request, s
             { phone: { contains: search } },
             { abhaId: { contains: search } },
           ],
+          // A doctor can only search among patients they have treated.
+          ...((session.user.role || '').toUpperCase() === 'DOCTOR' && { visits: { some: { doctorId: session.user.doctorId } } }),
         },
         include: {
           visits: {

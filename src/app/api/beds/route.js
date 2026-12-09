@@ -151,7 +151,7 @@ export async function POST(request) {
 
       // Dispatch real-time update using Pusher
       try {
-        await pusherServer.trigger('hospital-queue', 'queue-updated', {
+        await pusherServer.trigger('private-hospital-queue', 'queue-updated', {
           type: 'BED_ALLOCATED',
           bedId: updatedBed.id,
           patientId,
@@ -208,7 +208,7 @@ export async function POST(request) {
 
       // Dispatch real-time update using Pusher
       try {
-        await pusherServer.trigger('hospital-queue', 'queue-updated', {
+        await pusherServer.trigger('private-hospital-queue', 'queue-updated', {
           type: 'BED_RELEASED',
           bedId: updatedBed.id,
           patientId: assignedPatientId,
@@ -291,7 +291,7 @@ export async function PATCH(request) {
 
     // Dispatch real-time update using Pusher
     try {
-      await pusherServer.trigger('hospital-queue', 'queue-updated', {
+      await pusherServer.trigger('private-hospital-queue', 'queue-updated', {
         type: 'BED_UPDATED',
         bedId: updatedBed.id,
         patientId: bed.patientId

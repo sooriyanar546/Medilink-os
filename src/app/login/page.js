@@ -9,6 +9,7 @@ import {
   Loader2, UserPlus, LogIn, CheckCircle2,
 } from 'lucide-react';
 
+const SHOW_DEMO = process.env.NEXT_PUBLIC_SHOW_DEMO === '1';
 const DEMO_ROLES = [
   {
     role: 'patient',
@@ -210,23 +211,6 @@ export default function LoginPage() {
             Invisible coordination for patients, doctors, and administrators.
           </p>
 
-          <div style={{ display: 'flex', gap: '2rem' }}>
-            {[
-              { value: '248', label: 'Patients today' },
-              { value: '18m', label: 'Avg wait time' },
-              { value: '92', label: 'Experience score' },
-            ].map((stat, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.3 + i * 0.1 }}
-              >
-                <div style={{ fontSize: '1.5rem', fontWeight: 700, color: '#60a5fa' }}>{stat.value}</div>
-                <div style={{ fontSize: '0.8125rem', color: 'rgba(255,255,255,0.45)' }}>{stat.label}</div>
-              </motion.div>
-            ))}
-          </div>
         </motion.div>
 
         {/* Right — Auth Card */}
@@ -283,11 +267,11 @@ export default function LoginPage() {
                   Sign in to MediLink
                 </h2>
                 <p style={{ fontSize: '0.8125rem', color: '#64748b', marginBottom: '1.25rem' }}>
-                  Use a demo account to explore the platform
+                  {SHOW_DEMO ? 'Use a demo account to explore the platform' : 'Sign in with the account the clinic gave you'}
                 </p>
 
-                {/* Demo Role Selectors */}
-                <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginBottom: '1.25rem' }}>
+                {/* Demo Role Selectors (dev only: NEXT_PUBLIC_SHOW_DEMO=1) */}
+                {SHOW_DEMO && <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginBottom: '1.25rem' }}>
                   <p style={{ fontSize: '0.75rem', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.06em', color: '#94a3b8', marginBottom: 4 }}>
                     Quick Demo Access
                   </p>
@@ -326,7 +310,7 @@ export default function LoginPage() {
                       </motion.button>
                     );
                   })}
-                </div>
+                </div>}
 
                 {/* Login Form */}
                 <form onSubmit={handleLogin} style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
@@ -531,7 +515,7 @@ export default function LoginPage() {
           </AnimatePresence>
 
           <p style={{ textAlign: 'center', fontSize: '0.75rem', color: '#94a3b8', marginTop: '1rem' }}>
-            Demo platform · Not for clinical use
+            
           </p>
         </motion.div>
       </div>

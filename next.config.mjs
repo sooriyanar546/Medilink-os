@@ -35,6 +35,8 @@ const securityHeaders = [
 ];
 
 const nextConfig = {
+  // pdfkit reads its font/data files from disk at runtime; keep it out of the bundle
+  serverExternalPackages: ['pdfkit'],
   // Standalone output traces only required files — shrinks Docker image from ~800MB to ~120MB
   output: 'standalone',
 

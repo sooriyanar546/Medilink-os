@@ -1,40 +1,47 @@
-import { NextResponse } from 'next/server';
-import prisma from '@/lib/prisma';
-import { pusherServer } from '@/lib/pusher';
+import { withRLSContext } from '@/lib/rlsContext';
+import { notify } from '@/lib/pusher';
+import { channels } from '@/lib/channels';
 import { logAudit } from '@/lib/audit';
+import { guarded, ok, fail, readBody } from '@/lib/http';
 
-// PATCH /api/visits/[id]/vitals — Nurse saves patient vitals
-export async function PATCH(request, { params }) {
-  try {
-    const { id } = await params;
-    const body = await request.json();
-    const vitals = body;
+const num = (v, min, max) => {
+  if (v === undefined || v === null || v === '') return undefined;
+  const n = Number(v);
+  return Number.isFinite(n) && n >= min && n <= max ? n : NaN;
+};
 
-    const updatedVisit = await prisma.visit.update({
-      where: { id },
-      data: { vitals },
-      include: { patient: true }
-    });
+// PATCH /api/visits/[id]/vitals — triage vitals (nurse, or the treating doctor)
+// body: { bpSystolic, bpDiastolic, heartRate, temperature(°C), spo2, weight, glucose }
+export const PATCH = guarded(['NURSE', 'DOCTOR'], async (request, session, ctx) => {
+  const { id } = await ctx.params;
+  const b = await readBody(request);
+  const f = {
+    bpSystolic: num(b.bpSystolic, 40, 300), bpDiastolic: num(b.bpDiastolic, 20, 200),
+    heartRate: num(b.heartRate, 20, 300), temperature: num(b.temperature, 30, 45),
+    spo2: num(b.spo2, 30, 100), weight: num(b.weight, 0.3, 500), glucose: num(b.glucose, 10, 1500),
+  };
+  const bad = Object.entries(f).filter(([, v]) => Number.isNaN(v)).map(([k]) => k);
+  if (bad.length) return fail(`Out-of-range or invalid: ${bad.join(', ')}`);
+  const vitals = Object.fromEntries(Object.entries(f).filter(([, v]) => v !== undefined));
+  if (!Object.keys(vitals).length) return fail('No vitals provided.');
+  if (f.bpSystolic && f.bpDiastolic && f.bpDiastolic >= f.bpSystolic) return fail('Diastolic must be lower than systolic.');
+  vitals.bp = f.bpSystolic && f.bpDiastolic ? `${f.bpSystolic}/${f.bpDiastolic}` : undefined;
+  vitals.recordedAt = new Date().toISOString();
 
-    // Write to Immutable Audit Trail
-    await logAudit(
-      'nurse@medilink.com', // In a real app, get from session
-      'Nurse Joy',
-      'NURSE',
-      'CAPTURED_VITALS',
-      updatedVisit.patientId,
-      { vitals }
-    );
+  const visit = await withRLSContext(session, async (tx) => {
+    const v = await tx.visit.findUnique({ where: { id }, select: { id: true, patientId: true, doctorId: true, status: true } });
+    if (!v) return null;
+    if ((session.user.role || '').toUpperCase() === 'DOCTOR' && v.doctorId !== session.user.doctorId) return 'FORBIDDEN';
+    if (v.status === 'COMPLETED') return 'DONE';
+    await tx.visit.update({ where: { id }, data: { vitals } });
+    return v;
+  });
+  if (!visit) return fail('Visit not found', 404);
+  if (visit === 'FORBIDDEN') return fail('This visit belongs to another doctor.', 403);
+  if (visit === 'DONE') return fail('Visit is already completed.', 409);
 
-    // Notify doctor that vitals are ready
-    await pusherServer.trigger('hospital-queue', 'vitals-updated', {
-      visitId: id,
-      vitals: updatedVisit.vitals
-    }).catch(e => console.error("Pusher trigger failed:", e));
-
-    return NextResponse.json({ success: true, visit: updatedVisit });
-  } catch (error) {
-    console.error('PATCH /api/visits/[id]/vitals error:', error);
-    return NextResponse.json({ error: 'Failed to update vitals' }, { status: 500 });
-  }
-}
+  await logAudit(session.user.id, session.user.name || 'Staff', (session.user.role || '').toUpperCase(),
+    'CAPTURED_VITALS', visit.patientId, { visitId: id }).catch(console.error);
+  await notify(channels.queue(), 'vitals-updated', { visitId: id });
+  return ok({ success: true });
+});

@@ -33,6 +33,8 @@ model User {
   image         String?
   role          AppRole   @default(PATIENT)
   department    String?   // e.g., "Cardiology", "Hospital Admin"
+  failedLoginCount Int       @default(0)
+  lockedUntil      DateTime?
   
   // Link to specific operational records
   patientId     String?   @unique
@@ -87,10 +89,15 @@ model Patient {
   id          String   @id @default(cuid())
   name        String
   dob         DateTime
-  phone       String   @unique
+  phone       String?  @unique // nullable: dependent profiles (children/elderly) may have no phone of their own
   email       String?
   abhaId      String?  @unique // National ABHA health ID
   bloodGroup  String?
+  gender      String?  // MALE | FEMALE | OTHER
+  knownAllergies    String[] @default([])
+  chronicConditions String[] @default([])
+  insuranceProvider String?
+  insurancePolicyNo String?
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 
@@ -105,6 +112,8 @@ model Patient {
   bed             WardBed?
   vitalLogs       VitalLog[]
   appointments    Appointment[]
+  guardianLinks   FamilyLink[] @relation("Guardian")
+  dependentLinks  FamilyLink[] @relation("Dependent")
 }
 
 model Doctor {
@@ -114,6 +123,8 @@ model Doctor {
   department          String
   consultationsToday  Int      @default(0)
   isOnBreak           Boolean  @default(false)
+  teleconsultEnabled  Boolean  @default(false)
+  consultationFee     Float    @default(0)
   createdAt           DateTime @default(now())
 
   // Relations
@@ -140,6 +151,9 @@ model Visit {
   waitTime      Int?        // In minutes (calculated)
   isLate        Boolean     @default(false)
   isCritical    Boolean     @default(false)
+  visitType     VisitType   @default(NEW)
+  tokenNumber   Int?        // daily per-doctor token (resets each IST day)
+  tokenDay      String?     // 'YYYY-MM-DD' in clinic time; part of the token uniqueness key
   vitals        Json?       // e.g., { bp: "120/80", hr: 80, temp: 98.6, spo2: 98 }
 
   // Relations
@@ -151,6 +165,14 @@ model Visit {
 
   @@index([status])
   @@index([doctorId, status])
+  @@unique([doctorId, tokenDay, tokenNumber])
+}
+
+enum VisitType {
+  NEW
+  FOLLOWUP
+  EMERGENCY
+  TELECONSULT
 }
 
 enum VisitStatus {
@@ -183,6 +205,8 @@ model ClinicalNote {
   status         String   @default("DRAFT")
   requiresPhysicianSignature Boolean @default(true)
   pharmacyStatus String   @default("PENDING") // PENDING, PREPARING, READY, DISPENSED
+  followUpDate        DateTime?
+  referralDepartment  String?
   
   createdAt      DateTime @default(now())
 
@@ -204,6 +228,15 @@ model LabReport {
   severity     ReportSeverity @default(NORMAL)
   recommendation String?
   isViewed     Boolean        @default(false)
+  category     String         @default("LAB") // LAB | RADIOLOGY
+  isOrdered    Boolean        @default(false) // true = ordered, result not entered yet
+  orderedBy    String?        // doctorId
+  orderedAt    DateTime?
+  resultedBy   String?        // userId who entered the result
+  resultedAt   DateTime?
+  verifiedBy   String?        // userId (doctor) who verified; patients only see verified reports
+  verifiedAt   DateTime?
+  price        Float          @default(0)
   createdAt    DateTime       @default(now())
 
   // Relations
@@ -261,6 +294,9 @@ model BillingClaim {
   rejectionRisk   Int?        @default(0) // 0-100 risk score from AI
   missingDocs     Json?       // List of missing documents flagged
   tpaName         String?
+  lineItems       Json?       // [{ type: CONSULTATION|LAB|RADIOLOGY|PHARMACY, description, amount }]
+  paymentMethod   String?
+  paidAt          DateTime?
   submittedAt     DateTime?
   resolvedAt      DateTime?
   createdAt       DateTime    @default(now())
@@ -565,6 +601,8 @@ model Appointment {
   cancelledAt      DateTime?
   cancelReason     String?
   visitId          String?           @unique
+  qrToken          String?           @unique
+  checkedInAt      DateTime?
   createdAt        DateTime          @default(now())
   updatedAt        DateTime          @updatedAt
 
@@ -621,4 +659,47 @@ model NotificationLog {
   @@index([patientId])
   @@index([status])
   @@index([createdAt])
+}
+
+
+// ============================================================
+// FAMILY PROFILES (PHASE 1)
+// A guardian account manages dependent profiles (children, elderly parents).
+// Dependents are created BY the guardian — an existing patient can never be
+// linked by guessing an id.
+// ============================================================
+
+model FamilyLink {
+  id                 String   @id @default(cuid())
+  guardianPatientId  String
+  dependentPatientId String
+  relationship       String   // CHILD | PARENT | SPOUSE | OTHER
+  createdAt          DateTime @default(now())
+
+  guardian           Patient  @relation("Guardian",  fields: [guardianPatientId],  references: [id], onDelete: Cascade)
+  dependent          Patient  @relation("Dependent", fields: [dependentPatientId], references: [id], onDelete: Cascade)
+
+  @@unique([guardianPatientId, dependentPatientId])
+  @@index([guardianPatientId])
+  @@index([dependentPatientId])
+}
+
+// ============================================================
+// DOCTOR'S SAVED PRESCRIPTION TEMPLATES (PHASE 1)
+// ============================================================
+
+model RxTemplate {
+  id         String   @id @default(cuid())
+  doctorId   String
+  name       String   // e.g. "Viral fever - adult"
+  drugName   String
+  strength   String?
+  form       String?
+  frequency  String   // "1-0-1" (morning-afternoon-night)
+  timing     String   @default("AFTER_FOOD") // BEFORE_FOOD | AFTER_FOOD | WITH_FOOD | ANYTIME
+  durationDays Int?
+  notes      String?
+  createdAt  DateTime @default(now())
+
+  @@index([doctorId])
 }

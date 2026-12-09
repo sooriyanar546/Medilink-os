@@ -72,7 +72,7 @@ export async function startScheduler() {
         });
 
         // 4. Trigger Pusher updates: message-received (to update chat list) and compliance-reminded (to trigger tone/banner)
-        const channelName = `patient-${reminder.patientId}`;
+        const channelName = `private-patient-${reminder.patientId}`;
         
         await pusherServer.trigger(channelName, 'message-received', {
           from: 'system',
