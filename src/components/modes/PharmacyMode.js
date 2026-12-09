@@ -97,13 +97,13 @@ export default function PharmacyMode() {
     const { getPusherClient } = require('@/lib/pusher');
     const pusher = getPusherClient();
     if (pusher && pusher.subscribe) {
-      const channel = pusher.subscribe('hospital-queue');
+      const channel = pusher.subscribe('private-hospital-queue');
       channel.bind('pharmacy-updated', () => {
         fetchPrescriptions();
       });
       return () => {
         channel.unbind('pharmacy-updated');
-        pusher.unsubscribe('hospital-queue');
+        pusher.unsubscribe('private-hospital-queue');
       }
     }
   }, []);

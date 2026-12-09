@@ -68,7 +68,7 @@ export const useHospitalStore = create((set, get) => ({
       return;
     }
 
-    const channel = pusher.subscribe('hospital-queue');
+    const channel = pusher.subscribe('private-hospital-queue');
     channel.bind('queue-updated', (data) => {
       console.log('Real-time queue update received via Pusher!', data);
       get().loadQueue();

@@ -12,7 +12,9 @@
     "mobile:add-android": "npm install @capacitor/android && npx cap add android",
     "mobile:sync": "npx cap sync",
     "mobile:open-ios": "npx cap open ios",
-    "mobile:open-android": "npx cap open android"
+    "mobile:open-android": "npx cap open android",
+    "test": "node --test tests/phase1_unit.test.mjs",
+    "seed:pilot": "node prisma/seed-pilot.js"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.95.0",
@@ -33,10 +35,12 @@
     "lucide-react": "^1.14.0",
     "next": "^16.2.9",
     "next-auth": "^5.0.0-beta.31",
+    "pdfkit": "^0.21.0",
     "pg": "^8.20.0",
     "prisma": "^7.8.0",
     "pusher": "^5.3.3",
     "pusher-js": "^8.5.0",
+    "qrcode": "^1.5.4",
     "react": "19.2.4",
     "react-dom": "19.2.4",
     "ws": "^8.20.0",

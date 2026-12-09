@@ -522,7 +522,7 @@ If you would like a personalized clinical meal plan, you can book an appointment
       return () => clearInterval(interval);
     }
 
-    const channelName = `patient-${patientId}`;
+    const channelName = `private-patient-${patientId}`;
     const channel = pusher.subscribe(channelName);
     
     channel.bind('message-received', (data) => {

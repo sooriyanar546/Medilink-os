@@ -126,12 +126,7 @@ web/
 
 | Role | Email | Password |
 |------|-------|----------|
-| Admin | admin@medilink.local | Admin@123 |
-| Doctor | doctor@medilink.local | Doctor@123 |
-| Nurse | nurse@medilink.local | Nurse@123 |
-| Pharmacist | pharmacist@medilink.local | Pharma@123 |
-| Cashier | cashier@medilink.local | Cashier@123 |
-| Patient | patient@medilink.local | Patient@123 |
+| (all) | created by `prisma/seed-pilot.js` | set via environment variables; never committed |
 
 > To re-seed: `npx prisma db seed` from `web/`
 
@@ -188,7 +183,7 @@ web/
 |------|-------|
 | Hosting | Vercel (auto-deploy on `git push origin main`) |
 | Production URL | https://web-lilac-five-58.vercel.app |
-| Database | Neon Serverless PostgreSQL (`ep-broad-dream-apb48tjt.c-7.us-east-1.aws.neon.tech`) |
+| Database | Neon Serverless PostgreSQL ((set in DATABASE_URL; keep out of docs)) |
 | Realtime | Pusher (env vars: `PUSHER_APP_ID`, `PUSHER_KEY`, `PUSHER_SECRET`, `PUSHER_CLUSTER`) |
 | AI | Groq API key (`GROQ_API_KEY`), Anthropic API key (`ANTHROPIC_API_KEY`) |
 | Auth secret | `AUTH_SECRET` (NextAuth) |

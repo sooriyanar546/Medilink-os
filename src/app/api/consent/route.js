@@ -4,7 +4,9 @@ import { withRLSContext } from '@/lib/rlsContext';
 import prisma from '@/lib/prisma';
 import { generateConsentToken } from '@/lib/consent';
 import { logAudit } from '@/lib/audit';
-import { pusherServer } from '@/lib/pusher';
+import { notify } from '@/lib/pusher';
+import { channels } from '@/lib/channels';
+import { resolveActingPatientId } from '@/lib/access';
 
 // GET: Retrieve consents
 export const GET = withAuth(async (request, session) => {
@@ -57,7 +59,7 @@ export const GET = withAuth(async (request, session) => {
 
 // POST: Create and sign new consent
 // Only Patients, Doctors and Admins can create consent.
-export const POST = withRoleGuard(['PATIENT', 'DOCTOR', 'ADMIN'], async (request, session) => {
+export const POST = withRoleGuard(['PATIENT'], async (request, session) => {
   try {
     const { patientId, accessorId, accessorRole, accessLevel, durationHours } = await request.json();
 
@@ -66,11 +68,15 @@ export const POST = withRoleGuard(['PATIENT', 'DOCTOR', 'ADMIN'], async (request
     }
 
     const sessionRole = (session.user.role || '').toUpperCase();
-    if (sessionRole === 'PATIENT' && session.user.patientId !== patientId) {
+    // Only the patient (or the guardian of a dependent) can grant access to their record.
+    const acting = await resolveActingPatientId(session, patientId);
+    if (acting.error) {
       return NextResponse.json({ error: 'Forbidden: Cannot grant consent for another patient' }, { status: 403 });
     }
-
-    const hours = parseInt(durationHours) || 24;
+    const hours = Math.min(Math.max(parseInt(durationHours) || 24, 1), 72);
+    if (!['DOCTOR', 'NURSE'].includes(String(accessorRole).toUpperCase()) || !['CLINICAL', 'MEDICATION', 'BILLING'].includes(String(accessLevel).toUpperCase())) {
+      return NextResponse.json({ error: 'accessorRole must be DOCTOR/NURSE and accessLevel CLINICAL/MEDICATION/BILLING' }, { status: 400 });
+    }
     const expiresAt = new Date();
     expiresAt.setHours(expiresAt.getHours() + hours);
 
@@ -108,20 +114,8 @@ export const POST = withRoleGuard(['PATIENT', 'DOCTOR', 'ADMIN'], async (request
     ).catch(e => console.error('Failed to log consent grant audit:', e));
 
     // Pusher real-time update trigger
-    await pusherServer.trigger(`patient-${patientId}`, 'consent-updated', {
-      patientId,
-      accessorId,
-      status: 'ACTIVE'
-    }).catch(e => console.error('Pusher consent update notification failed:', e));
-
-    // Also trigger update on doctor's channel if applicable
-    if (accessorId !== '*') {
-      await pusherServer.trigger(`doctor-${accessorId}`, 'consent-granted', {
-        patientId,
-        accessorId,
-        accessLevel
-      }).catch(e => console.error('Pusher doctor consent notification failed:', e));
-    }
+    await notify(channels.patient(patientId), 'consent-updated', { status: 'ACTIVE' });
+    if (accessorId !== '*') await notify(channels.doctor(accessorId), 'consent-granted', { patientId });
 
     return NextResponse.json({ success: true, consent }, { status: 201 });
   } catch (error) {
@@ -139,9 +133,9 @@ export const PATCH = withAuth(async (request, session) => {
       return NextResponse.json({ error: 'consentId and action = "REVOKE" are required' }, { status: 400 });
     }
 
-    const consent = await prisma.patientConsent.findUnique({
+    const consent = await withRLSContext(session, (tx) => tx.patientConsent.findUnique({
       where: { id: consentId }
-    });
+    }));
 
     if (!consent) {
       return NextResponse.json({ error: 'Consent record not found' }, { status: 404 });
@@ -150,8 +144,11 @@ export const PATCH = withAuth(async (request, session) => {
     const sessionRole = (session.user.role || '').toUpperCase();
     
     // Authorization: Only the patient themselves or an Admin can revoke
-    if (sessionRole === 'PATIENT' && session.user.patientId !== consent.patientId) {
-      return NextResponse.json({ error: 'Forbidden: Cannot revoke another patient\'s consent' }, { status: 403 });
+    if (sessionRole === 'PATIENT') {
+      const r = await resolveActingPatientId(session, consent.patientId);
+      if (r.error) return NextResponse.json({ error: 'Forbidden: Cannot revoke another patient\'s consent' }, { status: 403 });
+    } else if (sessionRole !== 'ADMIN') {
+      return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
     }
 
     const updatedConsent = await withRLSContext(session, async (tx) => {
@@ -180,18 +177,8 @@ export const PATCH = withAuth(async (request, session) => {
     ).catch(e => console.error('Failed to log consent revoke audit:', e));
 
     // Pusher update trigger
-    await pusherServer.trigger(`patient-${consent.patientId}`, 'consent-updated', {
-      patientId: consent.patientId,
-      accessorId: consent.accessorId,
-      status: 'REVOKED'
-    }).catch(e => console.error('Pusher consent revoke notification failed:', e));
-
-    if (consent.accessorId !== '*') {
-      await pusherServer.trigger(`doctor-${consent.accessorId}`, 'consent-revoked', {
-        patientId: consent.patientId,
-        accessorId: consent.accessorId
-      }).catch(e => console.error('Pusher doctor consent revoke notification failed:', e));
-    }
+    await notify(channels.patient(consent.patientId), 'consent-updated', { status: 'REVOKED' });
+    if (consent.accessorId !== '*') await notify(channels.doctor(consent.accessorId), 'consent-revoked', { patientId: consent.patientId });
 
     return NextResponse.json({ success: true, consent: updatedConsent });
   } catch (error) {

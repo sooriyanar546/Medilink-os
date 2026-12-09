@@ -133,7 +133,7 @@ export const POST = withHipaaAudit(
 
       // ── Pusher broadcast for real-time roster UI update ────────────────────
       try {
-        await pusherServer.trigger('hospital-queue', 'queue-updated', {
+        await pusherServer.trigger('private-hospital-queue', 'queue-updated', {
           type:           'STAFF_SHIFT_UPDATED',
           shiftId,
           action,

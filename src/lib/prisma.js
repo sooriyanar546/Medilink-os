@@ -8,7 +8,9 @@ const globalForPrisma = globalThis;
 function createPrismaClient() {
   const pool = new Pool({
     connectionString: process.env.DATABASE_URL,
-    ssl: { rejectUnauthorized: false }, // Required for Neon
+    // Verify the server certificate (Neon presents a valid public-CA cert).
+    // Set DATABASE_SSL=disable ONLY for a local, non-TLS Postgres.
+    ssl: process.env.DATABASE_SSL === 'disable' ? false : { rejectUnauthorized: true },
     max: 5, // Limit connections in serverless context
   });
   const adapter = new PrismaPg(pool);

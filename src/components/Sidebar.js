@@ -150,7 +150,8 @@ export default function Sidebar({ activeMode, allowedModes = [], isOpen, setIsOp
 
       {/* Role-specific navigation — never renders items from other roles */}
       <nav className="sidebar-nav">
-        {config.sections.map((section) => (
+        {/* Pilot: the screens are tabbed inside each role's page; the old placeholder links led nowhere. */}
+        {(process.env.NEXT_PUBLIC_SHOW_LEGACY_NAV === '1' ? config.sections : []).map((section) => (
           <div key={section.title} className="nav-section">
             <div className="nav-section-title">{section.title}</div>
             {section.items.map((item) => {

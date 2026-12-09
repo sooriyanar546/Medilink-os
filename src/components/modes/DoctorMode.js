@@ -679,7 +679,7 @@ export default function DoctorMode() {
     const pusher = getPusherClient();
     if (!pusher || !pusher.subscribe) return;
 
-    const channel = pusher.subscribe(`patient-${patientId}`);
+    const channel = pusher.subscribe(`private-patient-${patientId}`);
     channel.bind('consent-updated', (data) => {
       console.log('Doctor detected consent update:', data);
       checkConsent();
@@ -687,7 +687,7 @@ export default function DoctorMode() {
 
     return () => {
       channel.unbind('consent-updated');
-      pusher.unsubscribe(`patient-${patientId}`);
+      pusher.unsubscribe(`private-patient-${patientId}`);
     };
   }, [patientId]);
 

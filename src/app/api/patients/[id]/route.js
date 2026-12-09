@@ -3,6 +3,7 @@ import prisma from '@/lib/prisma';
 import { withAuth } from '@/lib/withRoleGuard';
 import { withRLSContext } from '@/lib/rlsContext';
 import { logAudit } from '@/lib/audit';
+import { resolveActingPatientId, actingSession, authorizeClinicalRead } from '@/lib/access';
 
 // GET /api/patients/[id] — Fetch a single patient record.
 // Patients can only fetch their own patientId.
@@ -13,15 +14,19 @@ export const GET = withAuth(async (request, session, { params }) => {
     const { id } = await params;
     const userRole = (session.user.role || '').toUpperCase();
 
-    // Patients can only access their own record
-    if (userRole === 'PATIENT' && session.user.patientId !== id) {
-      return NextResponse.json(
-        { error: 'Forbidden: You can only access your own patient record.' },
-        { status: 403 }
-      );
+    // Patients: own record or a dependent profile they manage.
+    // Doctors : only patients they treat (visit), have consent for, or via a logged break-glass.
+    let rlsSession = session;
+    if (userRole === 'PATIENT') {
+      const r = await resolveActingPatientId(session, id);
+      if (r.error) return NextResponse.json({ error: r.error }, { status: r.status });
+      rlsSession = actingSession(session, r.patientId);
+    } else if (userRole === 'DOCTOR') {
+      const a = await authorizeClinicalRead(session, id, request);
+      if (!a.ok) return NextResponse.json({ error: a.error, breakGlassAvailable: a.breakGlassAvailable }, { status: a.status });
     }
 
-    const patient = await withRLSContext(session, (tx) =>
+    const patient = await withRLSContext(rlsSession, (tx) =>
       tx.patient.findUnique({
         where: { id },
         include: {
@@ -45,6 +50,8 @@ export const GET = withAuth(async (request, session, { params }) => {
             ...(userRole === 'ADMIN'
               ? { select: { id: true, testName: true, severity: true, createdAt: true } }
               : {}),
+            // Patients only see results their doctor has verified
+            ...(userRole === 'PATIENT' ? { where: { verifiedAt: { not: null } } } : {}),
           },
           vitalLogs: {
             orderBy: { measuredAt: 'desc' },
@@ -61,6 +68,13 @@ export const GET = withAuth(async (request, session, { params }) => {
 
     if (!patient) {
       return NextResponse.json({ error: 'Patient not found' }, { status: 404 });
+    }
+
+    // A patient must never see an unsigned (draft / AI-generated) clinical note.
+    if (userRole === 'PATIENT') {
+      patient.visits = patient.visits.map((v) =>
+        v.clinicalNote && v.clinicalNote.status !== 'SIGNED' ? { ...v, clinicalNote: null } : v
+      );
     }
 
     await logAudit(

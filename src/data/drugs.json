@@ -1,0 +1,1284 @@
+{
+ "_note": "Starter list of common generics. The clinic doctor must review it before go-live; the app also accepts any free-text drug.",
+ "drugs": [
+  {
+   "id": "d1",
+   "name": "Paracetamol",
+   "form": "TABLET",
+   "strengths": [
+    "500 mg",
+    "650 mg"
+   ],
+   "class": "analgesic"
+  },
+  {
+   "id": "d2",
+   "name": "Paracetamol",
+   "form": "SYRUP",
+   "strengths": [
+    "125 mg/5 ml",
+    "250 mg/5 ml"
+   ],
+   "class": "analgesic"
+  },
+  {
+   "id": "d3",
+   "name": "Ibuprofen",
+   "form": "TABLET",
+   "strengths": [
+    "200 mg",
+    "400 mg"
+   ],
+   "class": "nsaid"
+  },
+  {
+   "id": "d4",
+   "name": "Diclofenac",
+   "form": "TABLET",
+   "strengths": [
+    "50 mg"
+   ],
+   "class": "nsaid"
+  },
+  {
+   "id": "d5",
+   "name": "Aceclofenac",
+   "form": "TABLET",
+   "strengths": [
+    "100 mg"
+   ],
+   "class": "nsaid"
+  },
+  {
+   "id": "d6",
+   "name": "Naproxen",
+   "form": "TABLET",
+   "strengths": [
+    "250 mg",
+    "500 mg"
+   ],
+   "class": "nsaid"
+  },
+  {
+   "id": "d7",
+   "name": "Etoricoxib",
+   "form": "TABLET",
+   "strengths": [
+    "60 mg",
+    "90 mg"
+   ],
+   "class": "nsaid"
+  },
+  {
+   "id": "d8",
+   "name": "Tramadol",
+   "form": "TABLET",
+   "strengths": [
+    "50 mg"
+   ],
+   "class": "opioid"
+  },
+  {
+   "id": "d9",
+   "name": "Amoxicillin",
+   "form": "CAPSULE",
+   "strengths": [
+    "250 mg",
+    "500 mg"
+   ],
+   "class": "penicillin"
+  },
+  {
+   "id": "d10",
+   "name": "Amoxicillin + Clavulanic acid",
+   "form": "TABLET",
+   "strengths": [
+    "625 mg"
+   ],
+   "class": "penicillin"
+  },
+  {
+   "id": "d11",
+   "name": "Ampicillin",
+   "form": "CAPSULE",
+   "strengths": [
+    "500 mg"
+   ],
+   "class": "penicillin"
+  },
+  {
+   "id": "d12",
+   "name": "Cloxacillin",
+   "form": "CAPSULE",
+   "strengths": [
+    "500 mg"
+   ],
+   "class": "penicillin"
+  },
+  {
+   "id": "d13",
+   "name": "Azithromycin",
+   "form": "TABLET",
+   "strengths": [
+    "250 mg",
+    "500 mg"
+   ],
+   "class": "macrolide"
+  },
+  {
+   "id": "d14",
+   "name": "Clarithromycin",
+   "form": "TABLET",
+   "strengths": [
+    "250 mg",
+    "500 mg"
+   ],
+   "class": "macrolide"
+  },
+  {
+   "id": "d15",
+   "name": "Cefixime",
+   "form": "TABLET",
+   "strengths": [
+    "200 mg"
+   ],
+   "class": "cephalosporin"
+  },
+  {
+   "id": "d16",
+   "name": "Cefuroxime",
+   "form": "TABLET",
+   "strengths": [
+    "250 mg",
+    "500 mg"
+   ],
+   "class": "cephalosporin"
+  },
+  {
+   "id": "d17",
+   "name": "Cephalexin",
+   "form": "CAPSULE",
+   "strengths": [
+    "250 mg",
+    "500 mg"
+   ],
+   "class": "cephalosporin"
+  },
+  {
+   "id": "d18",
+   "name": "Ciprofloxacin",
+   "form": "TABLET",
+   "strengths": [
+    "250 mg",
+    "500 mg"
+   ],
+   "class": "quinolone"
+  },
+  {
+   "id": "d19",
+   "name": "Levofloxacin",
+   "form": "TABLET",
+   "strengths": [
+    "250 mg",
+    "500 mg",
+    "750 mg"
+   ],
+   "class": "quinolone"
+  },
+  {
+   "id": "d20",
+   "name": "Ofloxacin",
+   "form": "TABLET",
+   "strengths": [
+    "200 mg",
+    "400 mg"
+   ],
+   "class": "quinolone"
+  },
+  {
+   "id": "d21",
+   "name": "Doxycycline",
+   "form": "CAPSULE",
+   "strengths": [
+    "100 mg"
+   ],
+   "class": "tetracycline"
+  },
+  {
+   "id": "d22",
+   "name": "Metronidazole",
+   "form": "TABLET",
+   "strengths": [
+    "200 mg",
+    "400 mg"
+   ],
+   "class": "nitroimidazole"
+  },
+  {
+   "id": "d23",
+   "name": "Tinidazole",
+   "form": "TABLET",
+   "strengths": [
+    "500 mg"
+   ],
+   "class": "nitroimidazole"
+  },
+  {
+   "id": "d24",
+   "name": "Cotrimoxazole",
+   "form": "TABLET",
+   "strengths": [
+    "480 mg",
+    "960 mg"
+   ],
+   "class": "sulfonamide"
+  },
+  {
+   "id": "d25",
+   "name": "Nitrofurantoin",
+   "form": "CAPSULE",
+   "strengths": [
+    "100 mg"
+   ],
+   "class": ""
+  },
+  {
+   "id": "d26",
+   "name": "Fluconazole",
+   "form": "TABLET",
+   "strengths": [
+    "50 mg",
+    "150 mg"
+   ],
+   "class": "azole"
+  },
+  {
+   "id": "d27",
+   "name": "Albendazole",
+   "form": "TABLET",
+   "strengths": [
+    "400 mg"
+   ],
+   "class": ""
+  },
+  {
+   "id": "d28",
+   "name": "Ivermectin",
+   "form": "TABLET",
+   "strengths": [
+    "6 mg",
+    "12 mg"
+   ],
+   "class": ""
+  },
+  {
+   "id": "d29",
+   "name": "Cetirizine",
+   "form": "TABLET",
+   "strengths": [
+    "5 mg",
+    "10 mg"
+   ],
+   "class": "antihistamine"
+  },
+  {
+   "id": "d30",
+   "name": "Levocetirizine",
+   "form": "TABLET",
+   "strengths": [
+    "5 mg"
+   ],
+   "class": "antihistamine"
+  },
+  {
+   "id": "d31",
+   "name": "Loratadine",
+   "form": "TABLET",
+   "strengths": [
+    "10 mg"
+   ],
+   "class": "antihistamine"
+  },
+  {
+   "id": "d32",
+   "name": "Fexofenadine",
+   "form": "TABLET",
+   "strengths": [
+    "120 mg",
+    "180 mg"
+   ],
+   "class": "antihistamine"
+  },
+  {
+   "id": "d33",
+   "name": "Chlorpheniramine",
+   "form": "TABLET",
+   "strengths": [
+    "4 mg"
+   ],
+   "class": "antihistamine"
+  },
+  {
+   "id": "d34",
+   "name": "Montelukast",
+   "form": "TABLET",
+   "strengths": [
+    "5 mg",
+    "10 mg"
+   ],
+   "class": ""
+  },
+  {
+   "id": "d35",
+   "name": "Montelukast + Levocetirizine",
+   "form": "TABLET",
+   "strengths": [
+    "10 mg + 5 mg"
+   ],
+   "class": ""
+  },
+  {
+   "id": "d36",
+   "name": "Salbutamol",
+   "form": "TABLET",
+   "strengths": [
+    "2 mg",
+    "4 mg"
+   ],
+   "class": ""
+  },
+  {
+   "id": "d37",
+   "name": "Salbutamol",
+   "form": "SYRUP",
+   "strengths": [
+    "2 mg/5 ml"
+   ],
+   "class": ""
+  },
+  {
+   "id": "d38",
+   "name": "Salbutamol",
+   "form": "INHALER",
+   "strengths": [
+    "100 mcg/dose"
+   ],
+   "class": ""
+  },
+  {
+   "id": "d39",
+   "name": "Budesonide",
+   "form": "INHALER",
+   "strengths": [
+    "200 mcg/dose"
+   ],
+   "class": "corticosteroid"
+  },
+  {
+   "id": "d40",
+   "name": "Formoterol + Budesonide",
+   "form": "INHALER",
+   "strengths": [
+    "6/200 mcg"
+   ],
+   "class": ""
+  },
+  {
+   "id": "d41",
+   "name": "Prednisolone",
+   "form": "TABLET",
+   "strengths": [
+    "5 mg",
+    "10 mg",
+    "20 mg"
+   ],
+   "class": "corticosteroid"
+  },
+  {
+   "id": "d42",
+   "name": "Methylprednisolone",
+   "form": "TABLET",
+   "strengths": [
+    "4 mg",
+    "8 mg"
+   ],
+   "class": "corticosteroid"
+  },
+  {
+   "id": "d43",
+   "name": "Dexamethasone",
+   "form": "TABLET",
+   "strengths": [
+    "0.5 mg",
+    "4 mg"
+   ],
+   "class": "corticosteroid"
+  },
+  {
+   "id": "d44",
+   "name": "Dextromethorphan",
+   "form": "SYRUP",
+   "strengths": [
+    "10 mg/5 ml"
+   ],
+   "class": ""
+  },
+  {
+   "id": "d45",
+   "name": "Ambroxol",
+   "form": "SYRUP",
+   "strengths": [
+    "15 mg/5 ml"
+   ],
+   "class": ""
+  },
+  {
+   "id": "d46",
+   "name": "Ambroxol",
+   "form": "TABLET",
+   "strengths": [
+    "30 mg"
+   ],
+   "class": ""
+  },
+  {
+   "id": "d47",
+   "name": "Bromhexine",
+   "form": "TABLET",
+   "strengths": [
+    "8 mg"
+   ],
+   "class": ""
+  },
+  {
+   "id": "d48",
+   "name": "Guaifenesin",
+   "form": "SYRUP",
+   "strengths": [
+    "100 mg/5 ml"
+   ],
+   "class": ""
+  },
+  {
+   "id": "d49",
+   "name": "Acetylcysteine",
+   "form": "TABLET",
+   "strengths": [
+    "600 mg"
+   ],
+   "class": ""
+  },
+  {
+   "id": "d50",
+   "name": "Pantoprazole",
+   "form": "TABLET",
+   "strengths": [
+    "20 mg",
+    "40 mg"
+   ],
+   "class": "ppi"
+  },
+  {
+   "id": "d51",
+   "name": "Omeprazole",
+   "form": "CAPSULE",
+   "strengths": [
+    "20 mg"
+   ],
+   "class": "ppi"
+  },
+  {
+   "id": "d52",
+   "name": "Rabeprazole",
+   "form": "TABLET",
+   "strengths": [
+    "20 mg"
+   ],
+   "class": "ppi"
+  },
+  {
+   "id": "d53",
+   "name": "Esomeprazole",
+   "form": "TABLET",
+   "strengths": [
+    "20 mg",
+    "40 mg"
+   ],
+   "class": "ppi"
+  },
+  {
+   "id": "d54",
+   "name": "Ranitidine",
+   "form": "TABLET",
+   "strengths": [
+    "150 mg"
+   ],
+   "class": ""
+  },
+  {
+   "id": "d55",
+   "name": "Famotidine",
+   "form": "TABLET",
+   "strengths": [
+    "20 mg",
+    "40 mg"
+   ],
+   "class": ""
+  },
+  {
+   "id": "d56",
+   "name": "Domperidone",
+   "form": "TABLET",
+   "strengths": [
+    "10 mg"
+   ],
+   "class": ""
+  },
+  {
+   "id": "d57",
+   "name": "Ondansetron",
+   "form": "TABLET",
+   "strengths": [
+    "4 mg",
+    "8 mg"
+   ],
+   "class": ""
+  },
+  {
+   "id": "d58",
+   "name": "Metoclopramide",
+   "form": "TABLET",
+   "strengths": [
+    "10 mg"
+   ],
+   "class": ""
+  },
+  {
+   "id": "d59",
+   "name": "Antacid gel (Aluminium + Magnesium hydroxide)",
+   "form": "SYRUP",
+   "strengths": [
+    "10 ml"
+   ],
+   "class": ""
+  },
+  {
+   "id": "d60",
+   "name": "Sucralfate",
+   "form": "SYRUP",
+   "strengths": [
+    "1 g/10 ml"
+   ],
+   "class": ""
+  },
+  {
+   "id": "d61",
+   "name": "Loperamide",
+   "form": "CAPSULE",
+   "strengths": [
+    "2 mg"
+   ],
+   "class": ""
+  },
+  {
+   "id": "d62",
+   "name": "ORS",
+   "form": "POWDER",
+   "strengths": [
+    "1 sachet"
+   ],
+   "class": ""
+  },
+  {
+   "id": "d63",
+   "name": "Racecadotril",
+   "form": "CAPSULE",
+   "strengths": [
+    "100 mg"
+   ],
+   "class": ""
+  },
+  {
+   "id": "d64",
+   "name": "Zinc sulphate",
+   "form": "TABLET",
+   "strengths": [
+    "20 mg"
+   ],
+   "class": ""
+  },
+  {
+   "id": "d65",
+   "name": "Lactulose",
+   "form": "SYRUP",
+   "strengths": [
+    "10 g/15 ml"
+   ],
+   "class": ""
+  },
+  {
+   "id": "d66",
+   "name": "Bisacodyl",
+   "form": "TABLET",
+   "strengths": [
+    "5 mg"
+   ],
+   "class": ""
+  },
+  {
+   "id": "d67",
+   "name": "Hyoscine butylbromide",
+   "form": "TABLET",
+   "strengths": [
+    "10 mg"
+   ],
+   "class": ""
+  },
+  {
+   "id": "d68",
+   "name": "Dicyclomine",
+   "form": "TABLET",
+   "strengths": [
+    "10 mg",
+    "20 mg"
+   ],
+   "class": ""
+  },
+  {
+   "id": "d69",
+   "name": "Probiotic (Lactobacillus)",
+   "form": "CAPSULE",
+   "strengths": [
+    "1 capsule"
+   ],
+   "class": ""
+  },
+  {
+   "id": "d70",
+   "name": "Metformin",
+   "form": "TABLET",
+   "strengths": [
+    "500 mg",
+    "850 mg",
+    "1000 mg"
+   ],
+   "class": ""
+  },
+  {
+   "id": "d71",
+   "name": "Glimepiride",
+   "form": "TABLET",
+   "strengths": [
+    "1 mg",
+    "2 mg"
+   ],
+   "class": "sulfonylurea"
+  },
+  {
+   "id": "d72",
+   "name": "Gliclazide",
+   "form": "TABLET",
+   "strengths": [
+    "40 mg",
+    "80 mg"
+   ],
+   "class": "sulfonylurea"
+  },
+  {
+   "id": "d73",
+   "name": "Sitagliptin",
+   "form": "TABLET",
+   "strengths": [
+    "50 mg",
+    "100 mg"
+   ],
+   "class": ""
+  },
+  {
+   "id": "d74",
+   "name": "Vildagliptin",
+   "form": "TABLET",
+   "strengths": [
+    "50 mg"
+   ],
+   "class": ""
+  },
+  {
+   "id": "d75",
+   "name": "Teneligliptin",
+   "form": "TABLET",
+   "strengths": [
+    "20 mg"
+   ],
+   "class": ""
+  },
+  {
+   "id": "d76",
+   "name": "Pioglitazone",
+   "form": "TABLET",
+   "strengths": [
+    "15 mg",
+    "30 mg"
+   ],
+   "class": ""
+  },
+  {
+   "id": "d77",
+   "name": "Dapagliflozin",
+   "form": "TABLET",
+   "strengths": [
+    "5 mg",
+    "10 mg"
+   ],
+   "class": ""
+  },
+  {
+   "id": "d78",
+   "name": "Empagliflozin",
+   "form": "TABLET",
+   "strengths": [
+    "10 mg",
+    "25 mg"
+   ],
+   "class": ""
+  },
+  {
+   "id": "d79",
+   "name": "Insulin human (regular)",
+   "form": "INJECTION",
+   "strengths": [
+    "40 IU/ml"
+   ],
+   "class": ""
+  },
+  {
+   "id": "d80",
+   "name": "Amlodipine",
+   "form": "TABLET",
+   "strengths": [
+    "2.5 mg",
+    "5 mg",
+    "10 mg"
+   ],
+   "class": "ccb"
+  },
+  {
+   "id": "d81",
+   "name": "Telmisartan",
+   "form": "TABLET",
+   "strengths": [
+    "20 mg",
+    "40 mg",
+    "80 mg"
+   ],
+   "class": "arb"
+  },
+  {
+   "id": "d82",
+   "name": "Losartan",
+   "form": "TABLET",
+   "strengths": [
+    "25 mg",
+    "50 mg"
+   ],
+   "class": "arb"
+  },
+  {
+   "id": "d83",
+   "name": "Olmesartan",
+   "form": "TABLET",
+   "strengths": [
+    "20 mg",
+    "40 mg"
+   ],
+   "class": "arb"
+  },
+  {
+   "id": "d84",
+   "name": "Enalapril",
+   "form": "TABLET",
+   "strengths": [
+    "2.5 mg",
+    "5 mg",
+    "10 mg"
+   ],
+   "class": "ace inhibitor"
+  },
+  {
+   "id": "d85",
+   "name": "Ramipril",
+   "form": "CAPSULE",
+   "strengths": [
+    "2.5 mg",
+    "5 mg"
+   ],
+   "class": "ace inhibitor"
+  },
+  {
+   "id": "d86",
+   "name": "Atenolol",
+   "form": "TABLET",
+   "strengths": [
+    "25 mg",
+    "50 mg"
+   ],
+   "class": "beta blocker"
+  },
+  {
+   "id": "d87",
+   "name": "Metoprolol",
+   "form": "TABLET",
+   "strengths": [
+    "25 mg",
+    "50 mg"
+   ],
+   "class": "beta blocker"
+  },
+  {
+   "id": "d88",
+   "name": "Bisoprolol",
+   "form": "TABLET",
+   "strengths": [
+    "2.5 mg",
+    "5 mg"
+   ],
+   "class": "beta blocker"
+  },
+  {
+   "id": "d89",
+   "name": "Hydrochlorothiazide",
+   "form": "TABLET",
+   "strengths": [
+    "12.5 mg",
+    "25 mg"
+   ],
+   "class": "thiazide"
+  },
+  {
+   "id": "d90",
+   "name": "Chlorthalidone",
+   "form": "TABLET",
+   "strengths": [
+    "6.25 mg",
+    "12.5 mg"
+   ],
+   "class": "thiazide"
+  },
+  {
+   "id": "d91",
+   "name": "Furosemide",
+   "form": "TABLET",
+   "strengths": [
+    "20 mg",
+    "40 mg"
+   ],
+   "class": "sulfonamide"
+  },
+  {
+   "id": "d92",
+   "name": "Spironolactone",
+   "form": "TABLET",
+   "strengths": [
+    "25 mg",
+    "50 mg"
+   ],
+   "class": ""
+  },
+  {
+   "id": "d93",
+   "name": "Atorvastatin",
+   "form": "TABLET",
+   "strengths": [
+    "10 mg",
+    "20 mg",
+    "40 mg"
+   ],
+   "class": "statin"
+  },
+  {
+   "id": "d94",
+   "name": "Rosuvastatin",
+   "form": "TABLET",
+   "strengths": [
+    "5 mg",
+    "10 mg",
+    "20 mg"
+   ],
+   "class": "statin"
+  },
+  {
+   "id": "d95",
+   "name": "Aspirin",
+   "form": "TABLET",
+   "strengths": [
+    "75 mg",
+    "150 mg"
+   ],
+   "class": "nsaid"
+  },
+  {
+   "id": "d96",
+   "name": "Clopidogrel",
+   "form": "TABLET",
+   "strengths": [
+    "75 mg"
+   ],
+   "class": ""
+  },
+  {
+   "id": "d97",
+   "name": "Nitroglycerin (sublingual)",
+   "form": "TABLET",
+   "strengths": [
+    "0.5 mg"
+   ],
+   "class": ""
+  },
+  {
+   "id": "d98",
+   "name": "Levothyroxine",
+   "form": "TABLET",
+   "strengths": [
+    "25 mcg",
+    "50 mcg",
+    "75 mcg",
+    "100 mcg"
+   ],
+   "class": ""
+  },
+  {
+   "id": "d99",
+   "name": "Carbimazole",
+   "form": "TABLET",
+   "strengths": [
+    "5 mg",
+    "10 mg"
+   ],
+   "class": ""
+  },
+  {
+   "id": "d100",
+   "name": "Folic acid",
+   "form": "TABLET",
+   "strengths": [
+    "5 mg"
+   ],
+   "class": ""
+  },
+  {
+   "id": "d101",
+   "name": "Ferrous sulphate + Folic acid",
+   "form": "TABLET",
+   "strengths": [
+    "1 tablet"
+   ],
+   "class": ""
+  },
+  {
+   "id": "d102",
+   "name": "Vitamin B12 (Methylcobalamin)",
+   "form": "TABLET",
+   "strengths": [
+    "500 mcg",
+    "1500 mcg"
+   ],
+   "class": ""
+  },
+  {
+   "id": "d103",
+   "name": "Vitamin D3 (Cholecalciferol)",
+   "form": "CAPSULE",
+   "strengths": [
+    "60000 IU"
+   ],
+   "class": ""
+  },
+  {
+   "id": "d104",
+   "name": "Calcium + Vitamin D3",
+   "form": "TABLET",
+   "strengths": [
+    "500 mg + 250 IU"
+   ],
+   "class": ""
+  },
+  {
+   "id": "d105",
+   "name": "Multivitamin",
+   "form": "TABLET",
+   "strengths": [
+    "1 tablet"
+   ],
+   "class": ""
+  },
+  {
+   "id": "d106",
+   "name": "Vitamin C",
+   "form": "TABLET",
+   "strengths": [
+    "500 mg"
+   ],
+   "class": ""
+  },
+  {
+   "id": "d107",
+   "name": "Gabapentin",
+   "form": "CAPSULE",
+   "strengths": [
+    "100 mg",
+    "300 mg"
+   ],
+   "class": ""
+  },
+  {
+   "id": "d108",
+   "name": "Pregabalin",
+   "form": "CAPSULE",
+   "strengths": [
+    "75 mg"
+   ],
+   "class": ""
+  },
+  {
+   "id": "d109",
+   "name": "Amitriptyline",
+   "form": "TABLET",
+   "strengths": [
+    "10 mg",
+    "25 mg"
+   ],
+   "class": ""
+  },
+  {
+   "id": "d110",
+   "name": "Escitalopram",
+   "form": "TABLET",
+   "strengths": [
+    "5 mg",
+    "10 mg"
+   ],
+   "class": "ssri"
+  },
+  {
+   "id": "d111",
+   "name": "Sertraline",
+   "form": "TABLET",
+   "strengths": [
+    "50 mg"
+   ],
+   "class": "ssri"
+  },
+  {
+   "id": "d112",
+   "name": "Alprazolam",
+   "form": "TABLET",
+   "strengths": [
+    "0.25 mg",
+    "0.5 mg"
+   ],
+   "class": "benzodiazepine"
+  },
+  {
+   "id": "d113",
+   "name": "Clonazepam",
+   "form": "TABLET",
+   "strengths": [
+    "0.25 mg",
+    "0.5 mg"
+   ],
+   "class": "benzodiazepine"
+  },
+  {
+   "id": "d114",
+   "name": "Zolpidem",
+   "form": "TABLET",
+   "strengths": [
+    "5 mg",
+    "10 mg"
+   ],
+   "class": ""
+  },
+  {
+   "id": "d115",
+   "name": "Sumatriptan",
+   "form": "TABLET",
+   "strengths": [
+    "50 mg"
+   ],
+   "class": ""
+  },
+  {
+   "id": "d116",
+   "name": "Flunarizine",
+   "form": "TABLET",
+   "strengths": [
+    "5 mg",
+    "10 mg"
+   ],
+   "class": ""
+  },
+  {
+   "id": "d117",
+   "name": "Betahistine",
+   "form": "TABLET",
+   "strengths": [
+    "8 mg",
+    "16 mg"
+   ],
+   "class": ""
+  },
+  {
+   "id": "d118",
+   "name": "Thiocolchicoside",
+   "form": "TABLET",
+   "strengths": [
+    "4 mg"
+   ],
+   "class": ""
+  },
+  {
+   "id": "d119",
+   "name": "Tizanidine",
+   "form": "TABLET",
+   "strengths": [
+    "2 mg"
+   ],
+   "class": ""
+  },
+  {
+   "id": "d120",
+   "name": "Diclofenac gel",
+   "form": "GEL",
+   "strengths": [
+    "1%"
+   ],
+   "class": "nsaid"
+  },
+  {
+   "id": "d121",
+   "name": "Mupirocin",
+   "form": "OINTMENT",
+   "strengths": [
+    "2%"
+   ],
+   "class": ""
+  },
+  {
+   "id": "d122",
+   "name": "Clotrimazole",
+   "form": "CREAM",
+   "strengths": [
+    "1%"
+   ],
+   "class": "azole"
+  },
+  {
+   "id": "d123",
+   "name": "Terbinafine",
+   "form": "CREAM",
+   "strengths": [
+    "1%"
+   ],
+   "class": ""
+  },
+  {
+   "id": "d124",
+   "name": "Hydrocortisone",
+   "form": "CREAM",
+   "strengths": [
+    "1%"
+   ],
+   "class": "corticosteroid"
+  },
+  {
+   "id": "d125",
+   "name": "Betamethasone",
+   "form": "CREAM",
+   "strengths": [
+    "0.05%"
+   ],
+   "class": "corticosteroid"
+  },
+  {
+   "id": "d126",
+   "name": "Silver sulfadiazine",
+   "form": "CREAM",
+   "strengths": [
+    "1%"
+   ],
+   "class": "sulfonamide"
+  },
+  {
+   "id": "d127",
+   "name": "Permethrin",
+   "form": "CREAM",
+   "strengths": [
+    "5%"
+   ],
+   "class": ""
+  },
+  {
+   "id": "d128",
+   "name": "Calamine",
+   "form": "LOTION",
+   "strengths": [
+    "as directed"
+   ],
+   "class": ""
+  },
+  {
+   "id": "d129",
+   "name": "Ciprofloxacin",
+   "form": "EYE DROPS",
+   "strengths": [
+    "0.3%"
+   ],
+   "class": "quinolone"
+  },
+  {
+   "id": "d130",
+   "name": "Moxifloxacin",
+   "form": "EYE DROPS",
+   "strengths": [
+    "0.5%"
+   ],
+   "class": "quinolone"
+  },
+  {
+   "id": "d131",
+   "name": "Carboxymethylcellulose",
+   "form": "EYE DROPS",
+   "strengths": [
+    "0.5%"
+   ],
+   "class": ""
+  },
+  {
+   "id": "d132",
+   "name": "Ofloxacin",
+   "form": "EAR DROPS",
+   "strengths": [
+    "0.3%"
+   ],
+   "class": "quinolone"
+  },
+  {
+   "id": "d133",
+   "name": "Xylometazoline",
+   "form": "NASAL DROPS",
+   "strengths": [
+    "0.1%"
+   ],
+   "class": ""
+  },
+  {
+   "id": "d134",
+   "name": "Saline",
+   "form": "NASAL DROPS",
+   "strengths": [
+    "0.65%"
+   ],
+   "class": ""
+  }
+ ]
+}
