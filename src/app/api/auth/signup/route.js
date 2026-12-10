@@ -52,28 +52,32 @@ export async function POST(request) {
     // ─── Atomic Transaction ───────────────────────────────────
     // Create User + Patient together so neither exists without the other.
     const result = await prisma.$transaction(async (tx) => {
-      // Check for existing email
+      // Check for existing email (User is not under row-level security)
       const existingUser = await tx.user.findUnique({ where: { email } });
       if (existingUser) {
         throw Object.assign(new Error('Email already registered'), { code: 'DUPLICATE_EMAIL' });
       }
 
-      // Check for existing phone number
-      const existingPatient = await tx.patient.findUnique({ where: { phone } });
-      if (existingPatient) {
+      // Create the Patient record through the narrow SECURITY DEFINER
+      // function (migration 008). Anonymous callers cannot INSERT into
+      // "Patient" directly under row-level security, and the function
+      // also checks for a duplicate phone number.
+      const dobValue = dob ? new Date(dob) : new Date('1990-01-01'); // Default DOB if not provided
+      const [row] = await tx.$queryRaw`
+        SELECT public_register_patient(
+          ${name}::text, ${phone}::text, ${email}::text,
+          ${dobValue}::timestamp, ${bloodGroup || null}::text
+        ) AS result`;
+      const outcome = row?.result;
+
+      if (outcome?.status === 'duplicate_phone') {
         throw Object.assign(new Error('Phone number already registered'), { code: 'DUPLICATE_PHONE' });
       }
+      if (outcome?.status !== 'created' || !outcome.id) {
+        throw Object.assign(new Error(`Patient creation failed: ${outcome?.status}`), { code: 'PATIENT_CREATE_FAILED' });
+      }
 
-      // Create Patient profile first
-      const patient = await tx.patient.create({
-        data: {
-          name,
-          phone,
-          email,
-          dob: dob ? new Date(dob) : new Date('1990-01-01'), // Default DOB if not provided
-          bloodGroup: bloodGroup || null,
-        },
-      });
+      const patient = { id: outcome.id };
 
       // Create User account linked to the Patient profile
       const user = await tx.user.create({

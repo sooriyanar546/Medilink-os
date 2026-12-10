@@ -12,7 +12,7 @@
 | `NEXT_PUBLIC_SHOW_DEMO`, `NEXT_PUBLIC_SHOW_LEGACY_NAV` | Leave unset in production. |
 
 ## 2. Database migrations (run once, in order, as the owner role)
-`prisma/migrations/001…005` (already applied earlier) → `006_phase1_pilot_schema.sql` → `007_phase1_rls.sql`.
+`prisma/migrations/001…005` (already applied earlier) → `006_phase1_pilot_schema.sql` → `007_phase1_rls.sql` → `008_public_signup.sql` (the owner role must have BYPASSRLS; migration 008 stops with a clear message if not).
 Both new files are idempotent (safe to re-run). Run with `psql "$OWNER_DATABASE_URL" -f <file>`.
 
 ## 3. Restricted application role (REQUIRED for row-level security to work)

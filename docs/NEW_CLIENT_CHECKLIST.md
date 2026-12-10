@@ -11,7 +11,7 @@ Target: about 1 hour of hands-on work, plus the client's own review. Replace `<s
 
 ## B. Infrastructure (separate for every client)
 - [ ] Neon: new project `<slug>-prod` (region closest to India available). Never reuse another client's project.
-- [ ] Run `prisma/migrations/001…007` as the owner role. Keep the owner URL in your password manager only.
+- [ ] Run `prisma/migrations/001…008` as the owner role. Keep the owner URL in your password manager only.
 - [ ] Create the restricted role `medilink_app` (docs/PILOT_DEPLOYMENT.md §3) and confirm `rolbypassrls = f`.
 - [ ] Vercel: new project `<slug>` from the repo; region `bom1`. Do not share env vars between clients.
 - [ ] Pusher: new app `<slug>` (cluster `ap2`) — or leave unset to use polling.
